@@ -158,251 +158,212 @@ Enviado via Landing Page Stock Off`);
 
 
 /* ═══════════════════════════════════════════════════════════
-   CONFIGURADOR DE COLCHÃO PERSONALIZADO
+   CONFIGURADOR TÉCNICO DE COLCHÃO — 10 PASSOS
 ═══════════════════════════════════════════════════════════ */
 
-// Estado do configurador
-const configState = {
-  medida: '',
-  medidaCustom: '',
-  tipo: '',
-  firmeza: '',
-  tecido: '',
-  currentStep: 1
-};
+(function() {
+  const TOTAL_STEPS = 10;
 
-// Avançar para o próximo passo
-function configNext(fromStep) {
-  // Validar seleção atual
-  if (fromStep === 1) {
-    const medidaSel = document.querySelector('input[name="medida"]:checked');
-    if (!medidaSel) {
-      shakePanel('step1');
-      showConfigError('Por favor selecione uma medida para continuar.');
-      return;
-    }
-    if (medidaSel.value === 'Personalizada') {
-      const l = document.getElementById('customLargura').value;
-      const c = document.getElementById('customComprimento').value;
-      if (!l || !c) {
-        shakePanel('step1');
-        showConfigError('Por favor indique a largura e o comprimento.');
-        return;
-      }
-      const alt = document.getElementById('customAltura').value;
-      configState.medida = `Personalizada: ${l}×${c}cm${alt ? ' Alt:'+alt+'cm' : ''}`;
-    } else {
-      configState.medida = medidaSel.value;
-    }
-  }
-  if (fromStep === 2) {
-    const tipoSel = document.querySelector('input[name="tipo"]:checked');
-    if (!tipoSel) { shakePanel('step2'); showConfigError('Por favor selecione o tipo de colchão.'); return; }
-    configState.tipo = tipoSel.value;
-  }
-  if (fromStep === 3) {
-    const firmezaSel = document.querySelector('input[name="firmeza"]:checked');
-    if (!firmezaSel) { shakePanel('step3'); showConfigError('Por favor selecione a firmeza.'); return; }
-    configState.firmeza = firmezaSel.value;
-  }
-  if (fromStep === 4) {
-    const tecidoSel = document.querySelector('input[name="tecido"]:checked');
-    if (!tecidoSel) { shakePanel('step4'); showConfigError('Por favor selecione o tecido.'); return; }
-    configState.tecido = tecidoSel.value;
-    buildResumo();
+  function updateProgress(step) {
+    const label = document.getElementById('so-step-current');
+    const fill  = document.getElementById('so-progress-fill');
+    if (label) label.textContent = step;
+    if (fill)  fill.style.width = ((step / TOTAL_STEPS) * 100) + '%';
   }
 
-  const nextStep = fromStep + 1;
-  goToStep(nextStep);
-}
-
-// Voltar ao passo anterior
-function configBack(fromStep) {
-  goToStep(fromStep - 1);
-}
-
-// Navegar para um passo
-function goToStep(step) {
-  // Esconder painel atual
-  document.querySelectorAll('.config-panel').forEach(p => p.classList.remove('active'));
-  document.getElementById('step' + step).classList.add('active');
-
-  // Atualizar indicadores de passo
-  document.querySelectorAll('.config-step').forEach(s => {
-    const n = parseInt(s.dataset.step);
-    s.classList.remove('active', 'done');
-    if (n === step) s.classList.add('active');
-    else if (n < step) s.classList.add('done');
-  });
-
-  configState.currentStep = step;
-
-  // Scroll suave para o configurador
-  const configSection = document.getElementById('configurador');
-  if (configSection) {
-    const top = configSection.getBoundingClientRect().top + window.scrollY - 90;
-    window.scrollTo({ top, behavior: 'smooth' });
-  }
-}
-
-// Construir o resumo no passo 5
-function buildResumo() {
-  const box = document.getElementById('resumoBox');
-  if (!box) return;
-  box.innerHTML = `
-    <h4>🛏️ Configuração do seu colchão</h4>
-    <div class="resumo-items">
-      <div class="resumo-item">
-        <span class="resumo-item-label">Medida</span>
-        <span class="resumo-item-value">${configState.medida}</span>
-      </div>
-      <div class="resumo-item">
-        <span class="resumo-item-label">Tipo</span>
-        <span class="resumo-item-value">${configState.tipo}</span>
-      </div>
-      <div class="resumo-item">
-        <span class="resumo-item-label">Firmeza</span>
-        <span class="resumo-item-value">${configState.firmeza}</span>
-      </div>
-      <div class="resumo-item">
-        <span class="resumo-item-label">Tecido</span>
-        <span class="resumo-item-value">${configState.tecido}</span>
-      </div>
-    </div>
-  `;
-
-  // Preencher campo hidden com a configuração completa
-  const hidden = document.getElementById('configHidden');
-  if (hidden) {
-    hidden.value = `Medida: ${configState.medida} | Tipo: ${configState.tipo} | Firmeza: ${configState.firmeza} | Tecido: ${configState.tecido}`;
-  }
-}
-
-// Shake de erro
-function shakePanel(panelId) {
-  const panel = document.getElementById(panelId);
-  if (!panel) return;
-  panel.style.animation = 'none';
-  panel.offsetHeight; // reflow
-  panel.style.animation = 'shake .4s ease';
-}
-
-// Mostrar mensagem de erro inline
-function showConfigError(msg) {
-  let err = document.querySelector('.config-error-msg');
-  if (!err) {
-    err = document.createElement('p');
-    err.className = 'config-error-msg';
-    err.style.cssText = 'color:#ff4444;font-size:13px;margin-top:8px;font-weight:600;';
-  }
-  const activePanel = document.querySelector('.config-panel.active');
-  if (activePanel) {
-    const nav = activePanel.querySelector('.config-nav');
-    if (nav && !nav.previousElementSibling?.classList.contains('config-error-msg')) {
-      nav.parentNode.insertBefore(err, nav);
-    }
-  }
-  err.textContent = msg;
-  setTimeout(() => { if (err.parentNode) err.remove(); }, 3000);
-}
-
-// Reset completo do configurador
-function resetConfigurador() {
-  configState.medida = '';
-  configState.tipo = '';
-  configState.firmeza = '';
-  configState.tecido = '';
-
-  // Limpar todas as seleções
-  document.querySelectorAll('input[name="medida"], input[name="tipo"], input[name="firmeza"], input[name="tecido"]')
-    .forEach(r => r.checked = false);
-  document.getElementById('customMedidaFields').style.display = 'none';
-
-  // Esconder success, mostrar form
-  const success = document.getElementById('configSuccess');
-  const form = document.getElementById('configForm');
-  if (success) success.style.display = 'none';
-  if (form) { form.style.display = ''; form.reset(); }
-
-  goToStep(1);
-}
-
-// Mostrar/esconder campos de medida personalizada
-const medidaCustomRadio = document.getElementById('medidaCustomRadio');
-if (medidaCustomRadio) {
-  document.querySelectorAll('input[name="medida"]').forEach(radio => {
-    radio.addEventListener('change', function() {
-      const fields = document.getElementById('customMedidaFields');
-      if (fields) {
-        fields.style.display = this.value === 'Personalizada' ? 'block' : 'none';
-      }
+  function showStep(step) {
+    document.querySelectorAll('.so-step').forEach(el => {
+      el.classList.remove('is-active');
+      el.style.display = 'none';
     });
-  });
-}
+    const target = document.querySelector('.so-step[data-step="' + step + '"]');
+    if (target) {
+      target.style.display = 'block';
+      target.classList.add('is-active');
+    }
+    updateProgress(step);
+    const section = document.getElementById('configurador');
+    if (section) {
+      const top = section.getBoundingClientRect().top + window.scrollY - 90;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  }
 
-// Formulário do configurador — envio por email
-const configForm = document.getElementById('configForm');
-if (configForm) {
-  configForm.addEventListener('submit', function(e) {
-    e.preventDefault();
-    const btn = configForm.querySelector('.btn-submit-config');
-    const originalHTML = btn.innerHTML;
-    btn.innerHTML = '<span>A enviar...</span>';
-    btn.style.opacity = '.7';
-    btn.style.pointerEvents = 'none';
+  function showError(stepEl, msg) {
+    let err = stepEl.querySelector('.so-error-msg');
+    if (!err) {
+      err = document.createElement('p');
+      err.className = 'so-error-msg';
+      err.style.cssText = 'color:#ff4444;font-size:13px;margin-top:8px;font-weight:600;';
+      const nav = stepEl.querySelector('.so-configurator__nav');
+      if (nav) nav.parentNode.insertBefore(err, nav);
+    }
+    err.textContent = msg;
+    stepEl.style.animation = 'none';
+    stepEl.offsetHeight;
+    stepEl.style.animation = 'soShake .4s ease';
+    setTimeout(() => { if (err.parentNode) err.remove(); }, 3000);
+  }
 
-    // Montar dados do formulário
-    const nome = document.getElementById('cfgNome').value;
-    const email = document.getElementById('cfgEmail').value;
-    const quantidade = document.getElementById('cfgQuantidade').value;
-    const notas = document.getElementById('cfgNota').value;
+  function validateStep(step) {
+    const stepEl = document.querySelector('.so-step[data-step="' + step + '"]');
+    if (!stepEl) return true;
+    const validations = {
+      1:  { name: 'uso',          msg: 'Por favor selecione onde será utilizado.' },
+      2:  { name: 'utilizadores', msg: 'Por favor selecione o número de utilizadores.', extra: 'so-peso' },
+      3:  { name: 'posicao',      msg: 'Por favor selecione a posição de sono.' },
+      4:  { name: 'firmeza',      msg: 'Por favor selecione a firmeza pretendida.' },
+      5:  { name: 'altura',       msg: 'Por favor selecione a altura pretendida.' },
+      6:  { name: 'tecido',       msg: 'Por favor selecione o tecido.' },
+      7:  { name: 'base',         msg: 'Por favor selecione onde será colocado.' },
+      8:  { fields: ['so-comprimento', 'so-largura'], msg: 'Por favor indique o comprimento e a largura.' },
+      9:  { name: 'nivelTecnico', msg: 'Por favor selecione o nível técnico.' },
+      10: { fields: ['so-nome', 'so-email'], msg: 'Por favor preencha o nome e o email.' }
+    };
+    const v = validations[step];
+    if (!v) return true;
+    if (v.name) {
+      const sel = stepEl.querySelector('input[name="' + v.name + '"]:checked');
+      if (!sel) { showError(stepEl, v.msg); return false; }
+      if (v.extra) {
+        const extra = document.getElementById(v.extra);
+        if (extra && !extra.value) { showError(stepEl, 'Por favor indique o peso aproximado.'); return false; }
+      }
+    }
+    if (v.fields) {
+      for (const fid of v.fields) {
+        const f = document.getElementById(fid);
+        if (!f || !f.value.trim()) { showError(stepEl, v.msg); return false; }
+      }
+    }
+    return true;
+  }
 
-    const assunto = `Orçamento Colchão Personalizado — ${nome}`;
-    const mensagem = `
-PEDIDO DE ORÇAMENTO — COLCHÃO PERSONALIZADO
-============================================
-Nome: ${nome}
-Email: ${email}
-Quantidade: ${quantidade}
+  function collectData() {
+    const get = (name) => {
+      const el = document.querySelector('input[name="' + name + '"]:checked');
+      return el ? el.value : '(não indicado)';
+    };
+    const val = (id) => {
+      const el = document.getElementById(id);
+      return el ? el.value.trim() : '';
+    };
+    return {
+      uso:          get('uso'),
+      utilizadores: get('utilizadores'),
+      peso:         val('so-peso') + ' kg',
+      posicao:      get('posicao'),
+      firmeza:      get('firmeza'),
+      altura:       get('altura'),
+      tecido:       get('tecido'),
+      base:         get('base'),
+      comprimento:  val('so-comprimento') + ' cm',
+      largura:      val('so-largura') + ' cm',
+      nivelTecnico: get('nivelTecnico'),
+      capaPremium:  document.querySelector('input[name="capaPremium"]:checked') ? 'Sim' : 'Não',
+      producao:     get('producao'),
+      nome:         val('so-nome'),
+      email:        val('so-email'),
+      notas:        val('so-notas')
+    };
+  }
 
-CONFIGURAÇÃO SELECIONADA:
-• Medida: ${configState.medida}
-• Tipo: ${configState.tipo}
-• Firmeza: ${configState.firmeza}
-• Tecido: ${configState.tecido}
+  function submitConfigurador() {
+    const d = collectData();
+    const lines = [
+      'CONFIGURAÇÃO TÉCNICA DE COLCHÃO — STOCK OFF',
+      '================================================',
+      'Cliente: ' + d.nome,
+      'Email: ' + d.email,
+      '',
+      'DETALHES TÉCNICOS:',
+      '• Utilização: ' + d.uso,
+      '• Utilizadores: ' + d.utilizadores,
+      '• Peso aproximado: ' + d.peso,
+      '• Posição de sono: ' + d.posicao,
+      '• Firmeza: ' + d.firmeza,
+      '• Altura: ' + d.altura,
+      '• Tecido do tampo: ' + d.tecido,
+      '• Base / suporte: ' + d.base,
+      '',
+      'MEDIDAS REAIS (do estrado):',
+      '• Comprimento: ' + d.comprimento,
+      '• Largura: ' + d.largura,
+      '',
+      'NÍVEL TÉCNICO: ' + d.nivelTecnico,
+      'Capa premium: ' + d.capaPremium,
+      'Prazo de fabrico: ' + d.producao,
+      '',
+      'Notas adicionais: ' + (d.notas || '(nenhuma)'),
+      '================================================',
+      'Enviado via Configurador Técnico — Landing Page Stock Off'
+    ];
+    const subject = encodeURIComponent('Configuração Técnica Colchão — ' + d.nome);
+    const body    = encodeURIComponent(lines.join('\n'));
+    window.location.href = 'mailto:h2banho@gmail.com?subject=' + subject + '&body=' + body;
 
-Notas adicionais: ${notas || '(nenhuma)'}
-============================================
-Enviado via Configurador de Colchão — Landing Page Stock Off
-    `.trim();
+    document.querySelectorAll('.so-step').forEach(el => { el.style.display = 'none'; });
+    const successStep = document.querySelector('.so-step[data-step="success"]');
+    if (successStep) successStep.style.display = 'block';
+    const fill = document.getElementById('so-progress-fill');
+    if (fill) fill.style.width = '100%';
+    const label = document.getElementById('so-step-current');
+    if (label) label.textContent = '10';
+  }
 
-    // Envio via mailto: nativo
-    const subjectEncoded = encodeURIComponent(assunto);
-    const bodyEncoded = encodeURIComponent(mensagem);
-    window.location.href = `mailto:h2banho@gmail.com?subject=${subjectEncoded}&body=${bodyEncoded}`;
+  function initConfigurador() {
+    const form = document.getElementById('so-configurator-form');
+    if (!form) return;
 
-    // Mostrar ecrã de sucesso
-    configForm.style.display = 'none';
-    const success = document.getElementById('configSuccess');
-    const emailSpan = document.getElementById('successEmail');
-    if (emailSpan) emailSpan.textContent = email;
-    if (success) success.style.display = 'block';
+    showStep(1);
 
-    btn.innerHTML = originalHTML;
-    btn.style.opacity = '1';
-    btn.style.pointerEvents = 'auto';
-  });
-}
+    const btn1 = document.getElementById('so-next-btn-1');
+    if (btn1) btn1.addEventListener('click', () => { if (validateStep(1)) showStep(2); });
 
-// Animação shake (CSS inline)
-const shakeStyle = document.createElement('style');
-shakeStyle.textContent = `
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-8px); }
-  40% { transform: translateX(8px); }
-  60% { transform: translateX(-5px); }
-  80% { transform: translateX(5px); }
-}
-`;
-document.head.appendChild(shakeStyle);
+    form.querySelectorAll('[data-next]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextStep = parseInt(btn.dataset.next);
+        if (validateStep(nextStep - 1)) showStep(nextStep);
+      });
+    });
+
+    form.querySelectorAll('[data-prev]').forEach(btn => {
+      btn.addEventListener('click', () => showStep(parseInt(btn.dataset.prev)));
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (validateStep(10)) submitConfigurador();
+    });
+
+    const resetBtn = document.getElementById('so-reset-btn');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        form.reset();
+        const successStep = document.querySelector('.so-step[data-step="success"]');
+        if (successStep) successStep.style.display = 'none';
+        showStep(1);
+      });
+    }
+
+    form.querySelectorAll('input[name="uso"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        const cond = document.querySelector('.so-option-card--conditional[data-only-use]');
+        if (cond) cond.style.display = radio.value === cond.dataset.onlyUse ? 'block' : 'none';
+      });
+    });
+    const cond15 = document.querySelector('.so-option-card--conditional');
+    if (cond15) cond15.style.display = 'none';
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initConfigurador);
+  } else {
+    initConfigurador();
+  }
+
+  const shakeStyle = document.createElement('style');
+  shakeStyle.textContent = '@keyframes soShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}';
+  document.head.appendChild(shakeStyle);
+
+})();

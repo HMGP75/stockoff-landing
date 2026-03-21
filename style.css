@@ -1474,3 +1474,49 @@ ul { list-style: none; }
   .config-steps { padding: 16px; gap: 4px; }
   .config-step-line { min-width: 12px; }
 }
+
+
+/* CONFIGURADOR TECNICO 10 PASSOS */
+.so-config-wrapper{background:#111;border:1px solid rgba(0,166,81,.2);border-radius:16px;padding:40px;max-width:760px;margin:0 auto}
+.so-configurator__progress{margin-bottom:32px}
+.so-progress-label{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#aaa;margin-bottom:10px}
+.so-progress-bar{height:6px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}
+.so-progress-bar__fill{height:100%;background:linear-gradient(90deg,#00A651,#00d468);border-radius:99px;transition:width .4s ease}
+.so-step{display:none}
+.so-step.is-active{display:block;animation:soFadeIn .3s ease}
+@keyframes soFadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.so-step-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(22px,4vw,30px);font-weight:800;color:#fff;margin-bottom:8px;line-height:1.2}
+.so-step-help{font-size:14px;color:#888;margin-bottom:24px;line-height:1.5}
+.so-options-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:28px}
+.so-option-card{display:block;cursor:pointer;position:relative}
+.so-option-card input[type=radio]{position:absolute;opacity:0;pointer-events:none}
+.so-option-card span{display:block;padding:14px 16px;border:2px solid rgba(255,255,255,.12);border-radius:10px;font-size:14px;font-weight:600;color:#ccc;text-align:center;transition:all .2s ease;background:rgba(255,255,255,.03)}
+.so-option-card:hover span{border-color:rgba(0,166,81,.5);color:#fff;background:rgba(0,166,81,.08)}
+.so-option-card input[type=radio]:checked+span{border-color:#00A651;background:rgba(0,166,81,.18);color:#00A651;font-weight:700}
+.so-option-card--premium span{border-color:rgba(255,215,0,.3);color:#ffd700}
+.so-option-card--premium input[type=radio]:checked+span{border-color:#ffd700;background:rgba(255,215,0,.12);color:#ffd700}
+.so-field-group{margin-bottom:20px}
+.so-label{display:block;font-size:13px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.so-input{width:100%;padding:12px 16px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);border-radius:8px;color:#fff;font-size:15px;transition:border-color .2s;box-sizing:border-box}
+.so-input:focus{outline:none;border-color:#00A651;background:rgba(0,166,81,.06)}
+.so-input::placeholder{color:#555}
+textarea.so-input{resize:vertical;min-height:80px}
+.so-columns-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.so-checkbox{display:flex;align-items:center;gap:10px;cursor:pointer;margin-bottom:16px}
+.so-checkbox input[type=checkbox]{accent-color:#00A651;width:18px;height:18px}
+.so-checkbox span{font-size:14px;color:#ccc}
+.so-note{font-size:12px;color:#666;font-style:italic;margin-bottom:20px;padding:10px 14px;background:rgba(255,255,255,.03);border-left:3px solid rgba(0,166,81,.4);border-radius:0 6px 6px 0}
+.so-configurator__nav{display:flex;gap:12px;justify-content:flex-end;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.06)}
+.so-btn{padding:12px 28px;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:none;cursor:pointer;transition:all .2s ease}
+.so-btn--primary{background:#00A651;color:#fff}
+.so-btn--primary:hover{background:#00c460;transform:translateY(-1px)}
+.so-btn--secondary{background:rgba(255,255,255,.08);color:#aaa;border:1.5px solid rgba(255,255,255,.12)}
+.so-btn--secondary:hover{background:rgba(255,255,255,.14);color:#fff}
+.so-btn--submit{background:linear-gradient(135deg,#00A651,#00d468);color:#fff;padding:14px 36px;font-size:16px}
+.so-btn--submit:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,166,81,.35)}
+.so-privacy{font-size:12px;color:#555;text-align:center;margin-top:12px}
+.so-success{text-align:center;padding:48px 24px}
+.so-success-icon{font-size:56px;margin-bottom:20px}
+.so-success h3{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;color:#00A651;margin-bottom:12px}
+.so-success p{color:#888;font-size:15px;margin-bottom:28px}
+@media(max-width:640px){.so-config-wrapper{padding:24px 16px}.so-options-grid{grid-template-columns:1fr 1fr}.so-configurator__nav{flex-direction:column}.so-btn{width:100%;text-align:center}.so-columns-2{grid-template-columns:1fr}}

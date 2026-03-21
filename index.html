@@ -374,342 +374,339 @@
   </section>
 
   <!-- ═════════════════════════════════════════════
-       CONFIGURADOR DE COLCHÃO
+       CONFIGURADOR TÉCNICO DE COLCHÃO — 10 PASSOS
   ═════════════════════════════════════════════ -->
   <section class="configurador" id="configurador">
     <div class="container">
       <div class="section-header">
-        <div class="section-label">Colchão À Sua Medida</div>
-        <h2 class="section-title">Configure o seu <em>colchão personalizado</em></h2>
-        <p class="section-desc">Fabrico próprio em Santo Tirso. Escolha cada detalhe e receba orçamento por email em menos de 24h.</p>
+        <div class="section-label">Configuração Técnica Stock Off</div>
+        <h2 class="section-title">Configure um colchão <em>fabricado por pedido</em></h2>
+        <p class="section-desc">Cada resposta influencia diretamente o comportamento do material ao longo do tempo. Fabrico próprio em Santo Tirso.</p>
       </div>
 
-      <div class="config-wrapper">
-        <!-- PASSOS -->
-        <div class="config-steps">
-          <div class="config-step active" data-step="1">
-            <div class="step-num">1</div>
-            <span>Medidas</span>
-          </div>
-          <div class="config-step-line"></div>
-          <div class="config-step" data-step="2">
-            <div class="step-num">2</div>
-            <span>Tipo</span>
-          </div>
-          <div class="config-step-line"></div>
-          <div class="config-step" data-step="3">
-            <div class="step-num">3</div>
-            <span>Firmeza</span>
-          </div>
-          <div class="config-step-line"></div>
-          <div class="config-step" data-step="4">
-            <div class="step-num">4</div>
-            <span>Tecido</span>
-          </div>
-          <div class="config-step-line"></div>
-          <div class="config-step" data-step="5">
-            <div class="step-num">5</div>
-            <span>Resumo</span>
+      <div class="config-wrapper so-config-wrapper">
+        <!-- BARRA DE PROGRESSO -->
+        <div class="so-configurator__progress">
+          <div class="so-progress-label">Passo <span id="so-step-current">1</span> de 10</div>
+          <div class="so-progress-bar">
+            <div class="so-progress-bar__fill" id="so-progress-fill" style="width: 10%;"></div>
           </div>
         </div>
 
-        <div class="config-body">
+        <form id="so-configurator-form" class="so-configurator__form config-body" novalidate>
 
-          <!-- PASSO 1: MEDIDAS -->
-          <div class="config-panel active" id="step1">
-            <h3 class="config-panel-title">Qual é a medida do colchão?</h3>
-            <div class="medidas-grid">
-              <label class="medida-card">
-                <input type="radio" name="medida" value="Solteiro (80x190cm)" />
-                <div class="medida-inner">
-                  <div class="medida-icon">🛏️</div>
-                  <strong>Solteiro</strong>
-                  <span>80 × 190 cm</span>
-                </div>
+          <!-- PASSO 1: USO -->
+          <div class="so-step is-active" data-step="1">
+            <h2 class="so-step-title">Onde vai ser utilizado?</h2>
+            <p class="so-step-help">Esta resposta define a durabilidade esperada e a estrutura base recomendada.</p>
+            <div class="so-options-grid">
+              <label class="so-option-card">
+                <input type="radio" name="uso" value="Uso diário" required>
+                <span>Uso diário</span>
               </label>
-              <label class="medida-card">
-                <input type="radio" name="medida" value="Solteiro XL (90x200cm)" />
-                <div class="medida-inner">
-                  <div class="medida-icon">🛏️</div>
-                  <strong>Solteiro XL</strong>
-                  <span>90 × 200 cm</span>
-                </div>
+              <label class="so-option-card">
+                <input type="radio" name="uso" value="Hóspedes">
+                <span>Hóspedes</span>
               </label>
-              <label class="medida-card">
-                <input type="radio" name="medida" value="Casal (140x190cm)" />
-                <div class="medida-inner">
-                  <div class="medida-icon">🛏️</div>
-                  <strong>Casal</strong>
-                  <span>140 × 190 cm</span>
-                </div>
+              <label class="so-option-card">
+                <input type="radio" name="uso" value="Alojamento local">
+                <span>Alojamento local</span>
               </label>
-              <label class="medida-card">
-                <input type="radio" name="medida" value="Casal XL (160x200cm)" />
-                <div class="medida-inner">
-                  <div class="medida-icon">🛏️</div>
-                  <strong>Casal XL</strong>
-                  <span>160 × 200 cm</span>
-                </div>
-              </label>
-              <label class="medida-card">
-                <input type="radio" name="medida" value="King Size (180x200cm)" />
-                <div class="medida-inner">
-                  <div class="medida-icon">🛏️</div>
-                  <strong>King Size</strong>
-                  <span>180 × 200 cm</span>
-                </div>
-              </label>
-              <label class="medida-card medida-custom">
-                <input type="radio" name="medida" value="Personalizada" id="medidaCustomRadio" />
-                <div class="medida-inner">
-                  <div class="medida-icon">✏️</div>
-                  <strong>Personalizada</strong>
-                  <span>Indique as medidas</span>
-                </div>
+              <label class="so-option-card">
+                <input type="radio" name="uso" value="Autocaravana / barco">
+                <span>Autocaravana / barco</span>
               </label>
             </div>
-            <div class="custom-medida-fields" id="customMedidaFields" style="display:none">
-              <div class="custom-medida-row">
-                <div class="form-group">
-                  <label>Largura (cm)</label>
-                  <input type="number" id="customLargura" placeholder="ex: 120" min="60" max="220" />
-                </div>
-                <div class="form-group">
-                  <label>Comprimento (cm)</label>
-                  <input type="number" id="customComprimento" placeholder="ex: 195" min="150" max="220" />
-                </div>
-                <div class="form-group">
-                  <label>Altura (cm)</label>
-                  <input type="number" id="customAltura" placeholder="ex: 25" min="15" max="35" />
-                </div>
-              </div>
-            </div>
-            <div class="config-nav">
-              <button class="btn-config-next" onclick="configNext(1)">Próximo: Tipo de Espuma →</button>
+            <div class="so-configurator__nav">
+              <button type="button" class="so-btn so-btn--primary" id="so-next-btn-1">Seguinte</button>
             </div>
           </div>
 
-          <!-- PASSO 2: TIPO -->
-          <div class="config-panel" id="step2">
-            <h3 class="config-panel-title">Qual o tipo de colchão?</h3>
-            <div class="tipo-grid">
-              <label class="tipo-card">
-                <input type="radio" name="tipo" value="Viscoelástico" />
-                <div class="tipo-inner">
-                  <div class="tipo-icon">🌊</div>
-                  <strong>Viscoelástico</strong>
-                  <span>Adapta-se ao corpo. Ideal para dores musculares e articulares.</span>
-                  <div class="tipo-badge">Mais vendido</div>
-                </div>
-              </label>
-              <label class="tipo-card">
-                <input type="radio" name="tipo" value="Aloe Vera" />
-                <div class="tipo-inner">
-                  <div class="tipo-icon">🌿</div>
-                  <strong>Aloe Vera</strong>
-                  <span>Propriedades naturais anti-alergénicas. Frescura e conforto.</span>
-                </div>
-              </label>
-              <label class="tipo-card">
-                <input type="radio" name="tipo" value="Grafeno" />
-                <div class="tipo-inner">
-                  <div class="tipo-icon">⚡</div>
-                  <strong>Grafeno</strong>
-                  <span>Tecnologia de ponta. Regulação térmica superior e durabilidade máxima.</span>
-                  <div class="tipo-badge tipo-badge-premium">Premium</div>
-                </div>
-              </label>
-              <label class="tipo-card">
-                <input type="radio" name="tipo" value="O₃ (Ozónio)" />
-                <div class="tipo-inner">
-                  <div class="tipo-icon">💨</div>
-                  <strong>O₃ (Ozónio)</strong>
-                  <span>Tratamento anti-bactérico natural. Higiene e saúde ao dormir.</span>
-                </div>
-              </label>
-              <label class="tipo-card">
-                <input type="radio" name="tipo" value="Molas Ensacadas" />
-                <div class="tipo-inner">
-                  <div class="tipo-icon">🔩</div>
-                  <strong>Molas Ensacadas</strong>
-                  <span>Suporte independente por zonas. Sem transferência de movimento.</span>
-                </div>
-              </label>
-              <label class="tipo-card">
-                <input type="radio" name="tipo" value="Látex Natural" />
-                <div class="tipo-inner">
-                  <div class="tipo-icon">🌱</div>
-                  <strong>Látex Natural</strong>
-                  <span>100% natural, anti-ácaros e antifúngico. Longa durabilidade.</span>
-                </div>
-              </label>
-            </div>
-            <div class="config-nav">
-              <button class="btn-config-back" onclick="configBack(2)">← Voltar</button>
-              <button class="btn-config-next" onclick="configNext(2)">Próximo: Firmeza →</button>
-            </div>
-          </div>
-
-          <!-- PASSO 3: FIRMEZA -->
-          <div class="config-panel" id="step3">
-            <h3 class="config-panel-title">Qual a firmeza pretendida?</h3>
-            <div class="firmeza-slider-wrap">
-              <div class="firmeza-options">
-                <label class="firmeza-card">
-                  <input type="radio" name="firmeza" value="Suave" />
-                  <div class="firmeza-inner">
-                    <div class="firmeza-bar" style="height:30px"></div>
-                    <strong>Suave</strong>
-                    <span>Ideal para quem dorme de lado. Máximo conforto e afundamento.</span>
-                  </div>
+          <!-- PASSO 2: UTILIZADORES -->
+          <div class="so-step" data-step="2">
+            <h2 class="so-step-title">Quem vai utilizar o colchão?</h2>
+            <p class="so-step-help">Peso e número de utilizadores influenciam a distribuição da carga e o comportamento do conjunto.</p>
+            <div class="so-field-group">
+              <label class="so-label">Número de utilizadores</label>
+              <div class="so-options-inline">
+                <label class="so-option-inline">
+                  <input type="radio" name="utilizadores" value="1 pessoa" required>
+                  <span>1 pessoa</span>
                 </label>
-                <label class="firmeza-card">
-                  <input type="radio" name="firmeza" value="Médio" />
-                  <div class="firmeza-inner">
-                    <div class="firmeza-bar" style="height:50px"></div>
-                    <strong>Médio</strong>
-                    <span>Equilíbrio perfeito. Recomendado para a maioria das pessoas.</span>
-                    <div class="tipo-badge">Recomendado</div>
-                  </div>
-                </label>
-                <label class="firmeza-card">
-                  <input type="radio" name="firmeza" value="Firme" />
-                  <div class="firmeza-inner">
-                    <div class="firmeza-bar" style="height:70px"></div>
-                    <strong>Firme</strong>
-                    <span>Ideal para quem dorme de costas. Suporte máximo da coluna.</span>
-                  </div>
-                </label>
-                <label class="firmeza-card">
-                  <input type="radio" name="firmeza" value="Extra Firme" />
-                  <div class="firmeza-inner">
-                    <div class="firmeza-bar" style="height:90px"></div>
-                    <strong>Extra Firme</strong>
-                    <span>Para quem prefere uma superfície muito rígida. Ortopédico.</span>
-                  </div>
+                <label class="so-option-inline">
+                  <input type="radio" name="utilizadores" value="2 pessoas">
+                  <span>2 pessoas</span>
                 </label>
               </div>
             </div>
-            <div class="config-nav">
-              <button class="btn-config-back" onclick="configBack(3)">← Voltar</button>
-              <button class="btn-config-next" onclick="configNext(3)">Próximo: Tecido →</button>
+            <div class="so-field-group">
+              <label class="so-label" for="so-peso">Peso aproximado (kg)</label>
+              <input class="so-input" type="number" id="so-peso" name="peso" min="30" max="250" placeholder="ex: 75" required>
+            </div>
+            <div class="so-configurator__nav">
+              <button type="button" class="so-btn so-btn--secondary" data-prev="1">Anterior</button>
+              <button type="button" class="so-btn so-btn--primary" data-next="3">Seguinte</button>
             </div>
           </div>
 
-          <!-- PASSO 4: TECIDO -->
-          <div class="config-panel" id="step4">
-            <h3 class="config-panel-title">Escolha o tecido da capa</h3>
-            <div class="tecido-grid">
-              <label class="tecido-card">
-                <input type="radio" name="tecido" value="Jacquard Padrão" />
-                <div class="tecido-inner">
-                  <div class="tecido-swatch" style="background: linear-gradient(135deg, #e8e0d5, #d4c9bc)"></div>
-                  <strong>Jacquard Padrão</strong>
-                  <span>Clássico e respirável. Incluso no preço base.</span>
-                </div>
+          <!-- PASSO 3: POSIÇÃO -->
+          <div class="so-step" data-step="3">
+            <h2 class="so-step-title">Como dorme maioritariamente?</h2>
+            <p class="so-step-help">A posição influencia as zonas de pressão e a adaptação necessária no colchão.</p>
+            <div class="so-options-grid">
+              <label class="so-option-card">
+                <input type="radio" name="posicao" value="Costas" required>
+                <span>Costas</span>
               </label>
-              <label class="tecido-card">
-                <input type="radio" name="tecido" value="Bambú Premium" />
-                <div class="tecido-inner">
-                  <div class="tecido-swatch" style="background: linear-gradient(135deg, #c8e6c9, #a5d6a7)"></div>
-                  <strong>Bambú Premium</strong>
-                  <span>Natural, anti-bactérico e termorregulador.</span>
-                </div>
+              <label class="so-option-card">
+                <input type="radio" name="posicao" value="Lado">
+                <span>Lado</span>
               </label>
-              <label class="tecido-card">
-                <input type="radio" name="tecido" value="Tencel Aloe Vera" />
-                <div class="tecido-inner">
-                  <div class="tecido-swatch" style="background: linear-gradient(135deg, #b2dfdb, #80cbc4)"></div>
-                  <strong>Tencel Aloe Vera</strong>
-                  <span>Suavidade extrema. Ideal para peles sensíveis.</span>
-                </div>
-              </label>
-              <label class="tecido-card">
-                <input type="radio" name="tecido" value="Grafeno Tech" />
-                <div class="tecido-inner">
-                  <div class="tecido-swatch" style="background: linear-gradient(135deg, #424242, #757575)"></div>
-                  <strong>Grafeno Tech</strong>
-                  <span>Alta tecnologia. Regulação térmica e condutividade.</span>
-                </div>
-              </label>
-              <label class="tecido-card">
-                <input type="radio" name="tecido" value="Impermeável Protetor" />
-                <div class="tecido-inner">
-                  <div class="tecido-swatch" style="background: linear-gradient(135deg, #e3f2fd, #bbdefb)"></div>
-                  <strong>Impermeável Protetor</strong>
-                  <span>Proteção total contra líquidos. Ideal para crianças.</span>
-                </div>
-              </label>
-              <label class="tecido-card">
-                <input type="radio" name="tecido" value="Veludo Soft Touch" />
-                <div class="tecido-inner">
-                  <div class="tecido-swatch" style="background: linear-gradient(135deg, #f3e5f5, #e1bee7)"></div>
-                  <strong>Veludo Soft Touch</strong>
-                  <span>Toque aveludado premium. Conforto e estética superior.</span>
-                </div>
+              <label class="so-option-card">
+                <input type="radio" name="posicao" value="Misto">
+                <span>Misto</span>
               </label>
             </div>
-            <div class="config-nav">
-              <button class="btn-config-back" onclick="configBack(4)">← Voltar</button>
-              <button class="btn-config-next" onclick="configNext(4)">Ver Resumo →</button>
+            <div class="so-configurator__nav">
+              <button type="button" class="so-btn so-btn--secondary" data-prev="2">Anterior</button>
+              <button type="button" class="so-btn so-btn--primary" data-next="4">Seguinte</button>
             </div>
           </div>
 
-          <!-- PASSO 5: RESUMO + ENVIO -->
-          <div class="config-panel" id="step5">
-            <h3 class="config-panel-title">Resumo da sua configuração</h3>
-            <div class="resumo-box" id="resumoBox">
-              <!-- preenchido via JS -->
+          <!-- PASSO 4: FIRMEZA -->
+          <div class="so-step" data-step="4">
+            <h2 class="so-step-title">Que sensação prefere?</h2>
+            <p class="so-step-help">A firmeza final é ajustada pela orientação do perfilado e pela construção interna.</p>
+            <div class="so-options-grid">
+              <label class="so-option-card">
+                <input type="radio" name="firmeza" value="Mais suave" required>
+                <span>Mais suave</span>
+              </label>
+              <label class="so-option-card">
+                <input type="radio" name="firmeza" value="Equilibrado">
+                <span>Equilibrado</span>
+              </label>
+              <label class="so-option-card">
+                <input type="radio" name="firmeza" value="Mais firme">
+                <span>Mais firme</span>
+              </label>
             </div>
-            <form class="config-form" id="configForm">
-              <input type="hidden" name="_subject" value="Pedido de Orçamento Colchão Personalizado — Stock Off" />
-              <input type="hidden" name="configuracao" id="configHidden" />
-              <h4 class="config-form-title">Para onde enviamos o orçamento?</h4>
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="cfgNome">Nome *</label>
-                  <input type="text" id="cfgNome" name="nome" placeholder="O seu nome" required />
-                </div>
-                <div class="form-group">
-                  <label for="cfgEmail">Email *</label>
-                  <input type="email" id="cfgEmail" name="email" placeholder="o.seu@email.com" required />
-                </div>
-              </div>
-              <div class="form-group">
-                <label for="cfgQuantidade">Quantidade</label>
-                <select id="cfgQuantidade" name="quantidade">
-                  <option value="1 unidade">1 unidade</option>
-                  <option value="2 unidades">2 unidades</option>
-                  <option value="3-5 unidades">3–5 unidades</option>
-                  <option value="6-10 unidades">6–10 unidades</option>
-                  <option value="Mais de 10 unidades (grosso)">Mais de 10 unidades (grosso)</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="cfgNota">Notas adicionais</label>
-                <textarea id="cfgNota" name="notas" rows="3" placeholder="Alguma especificação adicional? (ex: altura personalizada, tratamento especial...)"></textarea>
-              </div>
-              <div class="config-nav">
-                <button type="button" class="btn-config-back" onclick="configBack(5)">← Voltar</button>
-                <button type="submit" class="btn-submit btn-submit-config">
-                  <span>Pedir Orçamento por Email</span>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                </button>
-              </div>
-              <p class="form-privacy">Orçamento gratuito e sem compromisso. Resposta em menos de 24h.</p>
-            </form>
-            <div class="config-success" id="configSuccess" style="display:none">
-              <div class="success-icon">✅</div>
-              <h4>Pedido enviado com sucesso!</h4>
-              <p>Receberá o orçamento em <strong id="successEmail"></strong> em menos de 24 horas.</p>
-              <button class="btn-config-next" onclick="resetConfigurador()">Fazer nova configuração</button>
+            <div class="so-configurator__nav">
+              <button type="button" class="so-btn so-btn--secondary" data-prev="3">Anterior</button>
+              <button type="button" class="so-btn so-btn--primary" data-next="5">Seguinte</button>
             </div>
           </div>
 
-        </div>
+          <!-- PASSO 5: ALTURA -->
+          <div class="so-step" data-step="5">
+            <h2 class="so-step-title">Qual a altura pretendida?</h2>
+            <p class="so-step-help">Trabalhamos com espuma técnica de referência e ajustamos a construção consoante a altura final.</p>
+            <div class="so-options-grid">
+              <label class="so-option-card so-option-card--conditional" data-only-use="Autocaravana / barco">
+                <input type="radio" name="altura" value="15 cm">
+                <span>15 cm</span>
+              </label>
+              <label class="so-option-card">
+                <input type="radio" name="altura" value="18–20 cm" required>
+                <span>18–20 cm</span>
+              </label>
+              <label class="so-option-card">
+                <input type="radio" name="altura" value="20–22 cm">
+                <span>20–22 cm</span>
+              </label>
+              <label class="so-option-card">
+                <input type="radio" name="altura" value="22–24 cm">
+                <span>22–24 cm</span>
+              </label>
+              <label class="so-option-card">
+                <input type="radio" name="altura" value="24–26 cm">
+                <span>24–26 cm</span>
+              </label>
+              <label class="so-option-card">
+                <input type="radio" name="altura" value="28 cm">
+                <span>28 cm</span>
+              </label>
+            </div>
+            <div class="so-configurator__nav">
+              <button type="button" class="so-btn so-btn--secondary" data-prev="4">Anterior</button>
+              <button type="button" class="so-btn so-btn--primary" data-next="6">Seguinte</button>
+            </div>
+          </div>
+
+          <!-- PASSO 6: TECIDO -->
+          <div class="so-step" data-step="6">
+            <h2 class="so-step-title">Escolha o tecido do tampo superior</h2>
+            <p class="so-step-help">A escolha do tampo influencia ventilação, toque e comportamento superficial.</p>
+            <div class="so-options-grid">
+              <label class="so-option-card">
+                <input type="radio" name="tecido" value="Aloe Vera" checked>
+                <span>Aloe Vera</span>
+              </label>
+              <label class="so-option-card">
+                <input type="radio" name="tecido" value="Bamboo">
+                <span>Bamboo</span>
+              </label>
+              <label class="so-option-card so-option-card--premium">
+                <input type="radio" name="tecido" value="Camomila (+25€)">
+                <span>Camomila <small>+25€</small></span>
+              </label>
+              <label class="so-option-card">
+                <input type="radio" name="tecido" value="3D técnico">
+                <span>3D técnico</span>
+              </label>
+              <label class="so-option-card">
+                <input type="radio" name="tecido" value="Farma">
+                <span>Farma</span>
+              </label>
+              <label class="so-option-card">
+                <input type="radio" name="tecido" value="O3">
+                <span>O3</span>
+              </label>
+            </div>
+            <div class="so-configurator__nav">
+              <button type="button" class="so-btn so-btn--secondary" data-prev="5">Anterior</button>
+              <button type="button" class="so-btn so-btn--primary" data-next="7">Seguinte</button>
+            </div>
+          </div>
+
+          <!-- PASSO 7: BASE -->
+          <div class="so-step" data-step="7">
+            <h2 class="so-step-title">Onde será colocado?</h2>
+            <p class="so-step-help">A base altera o comportamento do colchão e pode exigir ajustes técnicos.</p>
+            <div class="so-options-grid">
+              <label class="so-option-card">
+                <input type="radio" name="base" value="Estrado" required>
+                <span>Estrado</span>
+              </label>
+              <label class="so-option-card">
+                <input type="radio" name="base" value="Cama de caixa">
+                <span>Cama de caixa</span>
+              </label>
+              <label class="so-option-card">
+                <input type="radio" name="base" value="Base fixa">
+                <span>Base fixa</span>
+              </label>
+              <label class="so-option-card">
+                <input type="radio" name="base" value="Autocaravana / barco">
+                <span>Autocaravana / barco</span>
+              </label>
+            </div>
+            <div class="so-note">Em camas de caixa ou projetos especiais, as dimensões podem ser ajustadas para garantir encaixe e estabilidade.</div>
+            <div class="so-configurator__nav">
+              <button type="button" class="so-btn so-btn--secondary" data-prev="6">Anterior</button>
+              <button type="button" class="so-btn so-btn--primary" data-next="8">Seguinte</button>
+            </div>
+          </div>
+
+          <!-- PASSO 8: MEDIDAS REAIS -->
+          <div class="so-step" data-step="8">
+            <h2 class="so-step-title">Indique as medidas reais</h2>
+            <p class="so-step-help">Pedimos sempre as medidas do estrado ou base, nunca do colchão antigo.</p>
+            <div class="so-columns-2">
+              <div class="so-field-group">
+                <label class="so-label" for="so-comprimento">Comprimento (cm)</label>
+                <input class="so-input" type="number" id="so-comprimento" name="comprimento" min="100" max="300" placeholder="ex: 200" required>
+              </div>
+              <div class="so-field-group">
+                <label class="so-label" for="so-largura">Largura (cm)</label>
+                <input class="so-input" type="number" id="so-largura" name="largura" min="50" max="300" placeholder="ex: 160" required>
+              </div>
+            </div>
+            <div class="so-configurator__nav">
+              <button type="button" class="so-btn so-btn--secondary" data-prev="7">Anterior</button>
+              <button type="button" class="so-btn so-btn--primary" data-next="9">Seguinte</button>
+            </div>
+          </div>
+
+          <!-- PASSO 9: NÍVEL TÉCNICO -->
+          <div class="so-step" data-step="9">
+            <h2 class="so-step-title">Nível técnico pretendido</h2>
+            <p class="so-step-help">Este nível ajusta a construção e o preço técnico de referência.</p>
+            <div class="so-options-grid">
+              <label class="so-option-card">
+                <input type="radio" name="nivelTecnico" value="Essencial" required>
+                <span>Essencial</span>
+              </label>
+              <label class="so-option-card">
+                <input type="radio" name="nivelTecnico" value="Equilibrado" checked>
+                <span>Equilibrado</span>
+              </label>
+              <label class="so-option-card">
+                <input type="radio" name="nivelTecnico" value="Conforto">
+                <span>Conforto</span>
+              </label>
+              <label class="so-option-card">
+                <input type="radio" name="nivelTecnico" value="Performance">
+                <span>Performance</span>
+              </label>
+            </div>
+            <div class="so-configurator__nav">
+              <button type="button" class="so-btn so-btn--secondary" data-prev="8">Anterior</button>
+              <button type="button" class="so-btn so-btn--primary" data-next="10">Seguinte</button>
+            </div>
+          </div>
+
+          <!-- PASSO 10: EXTRAS + DADOS DE CONTACTO -->
+          <div class="so-step" data-step="10">
+            <h2 class="so-step-title">Extras e dados de contacto</h2>
+            <p class="so-step-help">Adicione apenas o que faz sentido para o seu caso.</p>
+            <div class="so-field-group">
+              <label class="so-checkbox">
+                <input type="checkbox" name="capaPremium" value="Sim">
+                <span>Capa premium no mesmo tecido</span>
+              </label>
+            </div>
+            <div class="so-field-group">
+              <label class="so-label">Prazo de fabrico</label>
+              <div class="so-options-inline">
+                <label class="so-option-inline">
+                  <input type="radio" name="producao" value="2–3 dias" checked>
+                  <span>2–3 dias</span>
+                </label>
+                <label class="so-option-inline">
+                  <input type="radio" name="producao" value="4–6 dias">
+                  <span>4–6 dias</span>
+                </label>
+                <label class="so-option-inline">
+                  <input type="radio" name="producao" value="Prioritário">
+                  <span>Prioritário</span>
+                </label>
+              </div>
+            </div>
+            <div class="so-field-group">
+              <label class="so-label" for="so-nome">Nome *</label>
+              <input class="so-input" type="text" id="so-nome" name="nome" placeholder="O seu nome" required>
+            </div>
+            <div class="so-field-group">
+              <label class="so-label" for="so-email">Email *</label>
+              <input class="so-input" type="email" id="so-email" name="email" placeholder="o.seu@email.com" required>
+            </div>
+            <div class="so-field-group">
+              <label class="so-label" for="so-notas">Notas adicionais</label>
+              <textarea class="so-input" id="so-notas" name="notas" rows="3" placeholder="Alguma especificação adicional?"></textarea>
+            </div>
+            <div class="so-configurator__nav">
+              <button type="button" class="so-btn so-btn--secondary" data-prev="9">Anterior</button>
+              <button type="submit" class="so-btn so-btn--primary so-btn--submit">Pedir Orçamento por Email</button>
+            </div>
+            <p class="so-privacy">Orçamento gratuito e sem compromisso. Resposta em menos de 24h.</p>
+          </div>
+
+          <!-- SUCESSO -->
+          <div class="so-step" data-step="success" style="display:none">
+            <div class="so-success">
+              <div class="so-success-icon">✅</div>
+              <h3>Pedido enviado com sucesso!</h3>
+              <p>Receberemos a sua configuração técnica e entraremos em contacto em menos de 24h.</p>
+              <button type="button" class="so-btn so-btn--primary" id="so-reset-btn">Fazer nova configuração</button>
+            </div>
+          </div>
+
+        </form>
       </div>
     </div>
   </section>
+
 
   <!-- ═════════════════════════════════════════════
        FORMULÁRIO DE CONTACTO
